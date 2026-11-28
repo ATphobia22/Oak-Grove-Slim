@@ -17,27 +17,27 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .skip{position:absolute;left:12px;top:-60px;background:var(--gold);color:#1a2416;padding:12px 18px;border-radius:10px;font-weight:bold;z-index:99}
 .skip:focus{top:12px}
 .wrap{max-width:1060px;margin:0 auto;padding:0 16px 140px}
-.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin:18px 0}
-.hero-img{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
-.hero-img img{display:block;width:100%;height:100%;object-fit:cover;min-height:220px}
-.hero-text{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.hero-text h1{font-size:clamp(30px,6vw,52px);line-height:1.05;margin:0 0 10px;color:var(--gold)}
-.hero-text p{color:var(--muted);font-size:17px;line-height:1.5;margin:0 0 14px}
+.album-header{position:relative;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:18px 0;text-align:center}
+.album-header .fill{position:absolute;inset:-24px;background:url(assets/album-header-statue.jpg) center/cover;filter:blur(18px) brightness(.55);transform:scale(1.1)}
+.album-header img.statue{position:relative;display:block;width:min(76%,420px);height:auto;margin:0 auto}
+.album-header .head-text{position:relative;padding:18px 16px 20px;background:linear-gradient(180deg,rgba(10,14,8,.72),rgba(10,14,8,.92))}
+.album-header h1{font-size:clamp(28px,6vw,48px);line-height:1.08;margin:0 0 8px;color:var(--gold)}
+.album-header p{color:var(--muted);font-size:17px;line-height:1.5;margin:0 0 14px}
 .pill{display:inline-block;background:#2a3a24;border:1px solid var(--line);border-radius:999px;padding:8px 14px;margin:0 8px 8px 0;font-size:15px}
 .btn{display:inline-block;min-height:48px;min-width:48px;padding:12px 20px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:#1a2416;font-weight:bold;font-size:17px;cursor:pointer;text-decoration:none;font-family:inherit}
 .btn.ghost{background:transparent;color:var(--gold)}
-.jump{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 14px;-webkit-overflow-scrolling:touch}
-.jump a{flex:0 0 auto;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:12px 18px;text-decoration:none;font-size:16px;min-height:48px;display:inline-flex;align-items:center}
+
 h2{font-size:28px;margin:34px 0 6px;color:var(--gold)}
 .sub{color:var(--muted);margin:0 0 16px;font-size:16px}
-.tracks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.track{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px;align-items:center}
-.track.playing{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
-.track img{width:84px;height:84px;border-radius:12px;flex:0 0 84px;object-fit:cover}
+.tracks{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.track{display:flex;gap:10px;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 10px;align-items:center}
+.track:last-child{border-bottom:0}
+.track.playing{background:#2c3a24;box-shadow:inset 3px 0 0 var(--gold)}
+.track img{width:36px;height:36px;border-radius:8px;flex:0 0 36px;object-fit:cover}
 .track .meta{flex:1;min-width:0}
 .track .num{color:var(--muted);font-size:13px;letter-spacing:.08em}
-.track h3{margin:2px 0 4px;font-size:19px}
-.track .dur{color:var(--muted);font-size:15px}
+.track h3{display:inline;margin:0;font-size:17px}
+.track .dur{display:inline;color:var(--muted);font-size:15px;margin-left:8px}
 .controls{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
 .playbtn{width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--gold);color:#1a2416;font-size:20px;cursor:pointer;flex:0 0 48px}
 .seek{flex:1;min-width:90px;accent-color:var(--gold);height:28px}
@@ -68,26 +68,24 @@ footer{color:var(--muted);font-size:15px;line-height:1.6;margin-top:40px}
 #full .fbtn.small{width:52px;height:52px;font-size:20px;background:transparent;color:var(--gold)}
 #full .close{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.4);color:var(--ink);font-size:24px;cursor:pointer}
 #full .fdl{color:var(--gold)}
-@media (max-width:760px){.hero{grid-template-columns:1fr}.tracks{grid-template-columns:1fr}.projects{grid-template-columns:1fr}.track img{width:72px;height:72px;flex-basis:72px}}
+@media (max-width:760px){.projects{grid-template-columns:1fr}.track img{width:34px;height:34px;flex-basis:34px}.album-header img.statue{width:min(84%,340px)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#tracks">Skip to songs</a>
 <main class="wrap">
-<header class="hero">
-  <div class="hero-img"><img src="assets/covers/hero.svg" alt="Painted oak grove by day on the left and a moonlit grove by night on the right"></div>
-  <div class="hero-text">
+<header class="album-header">
+  <div class="fill" aria-hidden="true"></div>
+  <img class="statue" src="assets/album-header-statue.jpg" alt="Bronze bust statue on a stone pedestal reading OAK GROVE SLIM DAYS AND MOONDOG NIGHTS, inside a barn">
+  <div class="head-text">
+    <span class="pill">TUCKER INC.82</span>
     <h1>Oak Grove Slim Days And Moondog Nights</h1>
     <p>19 tracks · about 58 minutes · by Anthony John Tucker</p>
-    <span class="pill">Oak Grove Slim Days</span><span class="pill">Moondog Nights</span>
     <p><button class="btn" id="playAll" type="button">▶ Play the album</button>
     <a class="btn ghost" href="#tracks">Browse tracks</a></p>
   </div>
 </header>
-<nav class="jump" aria-label="Jump to sections">
-  <a href="#tracks">Songs</a><a href="#dedication">Dedication</a><a href="#projects">Projects</a><a href="#about">About</a>
-</nav>
 <h2 id="tracks">Songs</h2>
 <p class="sub">Tap a track to play it. Every track has its own play, seek and Download MP3 link.</p>
 <div class="tracks" id="trackList"></div>
@@ -97,6 +95,7 @@ footer{color:var(--muted);font-size:15px;line-height:1.6;margin-top:40px}
   <p>Without them showing me Gods Love, Mercy, and Grace, I would have never been able to become the creative person I am today. Unconditional Love, Patience, and Forgiveness shined thru them like the Lighthouses God intended them to be and I AM grateful for them and I will never forget where I came from and appreciate the time they gave me to grow, make mistakes, learn, and heal.</p>
   <p>Everything ive coded and tried to do with any of the software projects I'm doing hopefully is a direct reflection of there lights still shining bright thru me!</p>
   <p class="close">The album closes with that light: <b>Mama Times Changed</b> (Track 18) and <b>Dad Huntin 2</b> (Track 19).</p>
+  <div class="tracks" id="dedTrackList"></div>
 </section>
 <h2 id="projects">Projects</h2>
 <p class="sub">More work from Anthony John Tucker.</p>
@@ -107,18 +106,18 @@ footer{color:var(--muted);font-size:15px;line-height:1.6;margin-top:40px}
   <a href="https://atphobia22.github.io/TMRDS/">TMRDS<span>atphobia22.github.io/TMRDS/</span></a>
 </div>
 <footer id="about">
-  <p><b>Oak Grove Slim Days And Moondog Nights</b> — 19 tracks, about 58 minutes. All songs by Anthony John Tucker. Cover art is painted oak-grove and moon artwork made for this page. This site is a static page with no account, no tracking and no server: press play and it plays, tap Download MP3 and the song saves to your device.</p>
+  <p><b>Oak Grove Slim Days And Moondog Nights</b> — 19 tracks, about 58 minutes. All songs by Anthony John Tucker. The album cover is the bronze bust statue photograph at the top of this page; each track keeps its painted oak-grove and moon cover art. This site is a static page with no account, no tracking and no server: press play and it plays, tap Download MP3 and the song saves to your device.</p>
   <p>Live site: <a href="https://atphobia22.github.io/Oak-Grove-Slim/">atphobia22.github.io/Oak-Grove-Slim/</a></p>
 </footer>
 </main>
 <div id="mini" role="button" tabindex="0" aria-label="Open the full player">
-  <img id="miniCover" src="assets/covers/monster-down.svg" alt="">
+  <img id="miniCover" src="assets/covers/oak-grove-slim-days.svg" alt="">
   <div class="t"><b id="miniTitle">Oak Grove Slim Days And Moondog Nights</b><span id="miniState">Tap a track to play</span></div>
   <button class="pbtn" id="miniPlay" type="button" aria-label="Play or pause">▶</button>
 </div>
 <div id="full" role="dialog" aria-label="Full player">
   <button class="close" id="fullClose" type="button" aria-label="Close full player">✕</button>
-  <img id="fullCover" src="assets/covers/monster-down.svg" alt="Cover art for the playing track">
+  <img id="fullCover" src="assets/covers/oak-grove-slim-days.svg" alt="Cover art for the playing track">
   <h2 id="fullTitle">Oak Grove Slim Days And Moondog Nights</h2>
   <div class="fdur" id="fullDur"></div>
   <input class="fseek" id="fullSeek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek">
@@ -131,6 +130,10 @@ footer{color:var(--muted);font-size:15px;line-height:1.6;margin-top:40px}
 </div>
 <script>
 const TRACKS=[
+["Oak Grove Slim Days","oak-grove-slim-days","3:47","#22381e,#7a9a3c,#f2d06b"],
+["Home Sweet Home","home-sweet-home","3:46","#33241a,#a56a3a,#f2c98a"],
+["Creek Bank Jumpin","creek-bank-jumpin","2:46","#0f2a24,#2e7a6a,#a8e0c8"],
+["Oak Grove Mercy","oak-grove-mercy","3:14","#2a2a10,#8a7a2e,#f2e06b"],
 ["Monster Down","monster-down","2:57","#1a2f1a,#3f7a3a,#c8a24a"],
 ["Get It Out The Mud","get-it-out-the-mud","2:37","#2b1d12,#7a5230,#d9b36a"],
 ["God Family Friends 2","god-family-friends-2","2:53","#1c2a4a,#4a6fa5,#e8c96a"],
@@ -143,14 +146,11 @@ const TRACKS=[
 ["Still Standing","still-standing","2:37","#20242a,#5a6a7a,#c8d4e0"],
 ["Secret Untold","secret-untold","2:38","#14101f,#4a3a6a,#a89ad9"],
 ["Point Revival","point-revival","2:59","#3a2410,#a5762e,#f2d06b"],
-["Oak Grove Slim Days","oak-grove-slim-days","3:47","#22381e,#7a9a3c,#f2d06b"],
 ["Moon Dog Howl Momma","moon-dog-howl-momma","2:54","#0e1a2e,#3a5a8a,#e8ecf2"],
-["Home Sweet Home","home-sweet-home","3:46","#33241a,#a56a3a,#f2c98a"],
-["Creek Bank Jumpin","creek-bank-jumpin","2:46","#0f2a24,#2e7a6a,#a8e0c8"],
-["Oak Grove Mercy","oak-grove-mercy","3:14","#2a2a10,#8a7a2e,#f2e06b"],
 ["Mama Times Changed","mama-times-changed","3:43","#3a1a1a,#a54a4a,#f2c9b8"],
 ["Dad Huntin 2","dad-huntin-2","3:05","#1c2a12,#5a7a2e,#e8c96a"]];
 const list=document.getElementById('trackList');
+const dedList=document.getElementById('dedTrackList');
 const audio=new Audio(); audio.preload='metadata';
 let cur=-1;
 function fmt(s){if(!isFinite(s))return '0:00';s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
@@ -166,7 +166,7 @@ TRACKS.forEach((t,i)=>{
   <a class="dl" href="assets/audio/${slug}.mp3" download="${slug}.mp3">⬇ Download MP3</a></div></div>`;
   el.querySelector('.playbtn').addEventListener('click',()=>toggle(i));
   el.querySelector('.seek').addEventListener('input',e=>{if(i===cur&&audio.duration){audio.currentTime=e.target.value/100*audio.duration;}});
-  list.appendChild(el);
+  (i<17?list:dedList).appendChild(el);
 });
 function paint(i){
   const pal=TRACKS[i][3].split(',');
